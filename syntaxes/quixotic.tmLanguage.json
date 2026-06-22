@@ -1,0 +1,67 @@
+{
+    "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+    "name": "Quixotic",
+    "scopeName": "source.quixotic",
+
+    "patterns": [
+        { "include": "#keywords" },
+        { "include": "#booleans" },
+        { "include": "#numbers" },
+        { "include": "#strings" },
+        { "include": "#operators" }
+    ],
+
+    "repository": {
+        "keywords": {
+            "patterns": [
+                {
+                    "name": "keyword.control.quixotic",
+                    "match": "\\b(print|let|if|then|else|do|while|until|loop|continue|break|end|function|return)\\b"
+                },
+                {
+                    "name": "keyword.operator.logical.quixotic",
+                    "match": "\\b(and|or|not)\\b"
+                }
+            ]
+        },
+
+        "booleans": {
+            "patterns": [
+                {
+                    "name": "constant.language.boolean.quixotic",
+                    "match": "\\b(true|false)\\b"
+                }
+            ]
+        },
+
+        "numbers": {
+            "patterns": [
+                {
+                    "name": "constant.numeric.quixotic",
+                    "match": "\\b\\d+(\\.\\d+)?([eE][+-]?\\d+)?\\b"
+                }
+            ]
+        },
+
+        "operators": {
+            "patterns": [
+                {
+                    "name": "keyword.operator.quixotic",
+                    "match": ":=|!=|<=|>=|=|<|>|\\+|-|\\*|/"
+                }
+            ]
+        },
+
+        "strings": {
+            "name": "string.quoted.double.quixotic",
+            "begin": "\"",
+            "end": "\"",
+            "patterns": [
+                {
+                    "name": "constant.character.escape.quixotic",
+                    "match": "\\\\."
+                }
+            ]
+        }
+    }
+}

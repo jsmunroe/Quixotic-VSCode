@@ -1,0 +1,13 @@
+function add a, b
+    let result := a + b
+
+    if result > 10 then
+        print "large number"
+    else 
+        print "small number"
+    end if
+
+    return result
+end function
+
+print add(5, 7)

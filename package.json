@@ -1,0 +1,25 @@
+{
+  "name": "quixotic",
+  "displayName": "Quixotic Language Support",
+  "description": "Language support for the Quixotic programming language, including syntax highlighting, snippets, and editor integration.",
+  "version": "0.0.1",
+  "engines": {
+    "vscode": "^1.125.0"
+  },
+  "categories": [
+    "Programming Languages"
+  ],
+  "contributes": {
+    "languages": [{
+      "id": "quixotic",
+      "aliases": ["Quixotic", "quixotic"],
+      "extensions": [".qx"],
+      "configuration": "./language-configuration.json"
+    }],
+    "grammars": [{
+      "language": "quixotic",
+      "scopeName": "source.quixotic",
+      "path": "./syntaxes/quixotic.tmLanguage.json"
+    }]
+  }
+}
