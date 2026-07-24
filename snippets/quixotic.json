@@ -1,0 +1,18 @@
+{
+    "If Statement": {
+        "prefix": "if",
+        "body": [
+            "if ${1:condition} then",
+            "\t$0",
+            "end if"
+        ]
+    },
+    "Function": {
+        "prefix": "function",
+        "body": [
+            "function ${1:name}",
+            "\t$0",
+            "end function"
+        ]
+    }
+}

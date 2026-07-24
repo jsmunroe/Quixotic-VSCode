@@ -1,0 +1,14 @@
+function fibonacci(count: number)
+    let a := 0
+    let b := 1
+
+    for i := 1 to count - 1
+        let c := a + b
+        a := b
+        b := c
+    next
+
+    return b
+end function
+
+print fibonacci(20)

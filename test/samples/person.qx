@@ -1,0 +1,18 @@
+type Person
+	let name : string := "Meow"
+	let age : number := 42
+
+	function greet()
+		print "Hello " + this.Name
+	end function
+
+end type
+
+let me := new Person
+
+print me.name
+print me.age
+me.greet()
+
+me.name := "Jordan"
+me.greet()

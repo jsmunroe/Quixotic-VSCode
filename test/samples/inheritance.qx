@@ -1,0 +1,39 @@
+type Animal 
+    construct(noise: string)
+        this.noise := noise
+    end construct
+
+    let noise: string
+
+    function makeNoise() 
+        print this.noise + "!"
+    end function
+
+end type
+
+type Dog is Animal
+    construct(noise: string, name: string) :base(noise)
+        this.name = name
+    end construct
+
+    let name: string
+
+    function makeNoise()
+        print "The dog " + this.name + " says..."
+        base.makeNoise()
+    end function
+end type
+
+let animal: Animal := new Dog("woof", "Fido")
+
+animal.makeNoise() ' prints "The dog Fido says...\nwoof!"
+
+if animal is Dog dog
+    dog.name := "Penny"
+    dog.makeNoise() ' prints "The dog Penny says...\nwoof!"
+end if
+
+animal.makeNoise() ' prints "The dog Penny says...\nwoof!"
+  
+
+animal.walk()

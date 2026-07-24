@@ -1,0 +1,10 @@
+' Recursive version of fibonacci function
+function fibonacci(n: number): number
+    if n <= 1
+        return n
+    end if
+
+    return fibonacci(n - 1) + fibonacci(n - 2)
+end function
+
+print fibonacci(20)

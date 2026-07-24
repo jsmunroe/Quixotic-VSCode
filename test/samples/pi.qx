@@ -1,0 +1,18 @@
+let denominator := 1
+let piOverFour := 0
+let sign := 1
+
+for i := 0 to 10000000
+    piOverFour := piOverFour + 1/denominator * sign
+
+    denominator := denominator + 2
+    sign := sign * -1
+
+    continue
+
+    print "I am not reached!"
+next
+
+let prince := 2
+
+print piOverFour * 4

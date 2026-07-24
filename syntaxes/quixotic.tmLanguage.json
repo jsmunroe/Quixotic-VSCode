@@ -4,19 +4,32 @@
     "scopeName": "source.quixotic",
 
     "patterns": [
+        { "include": "#comments" },
+        { "include": "#functions" },
+        { "include": "#functionCalls" },
         { "include": "#keywords" },
+        { "include": "#constants" },
         { "include": "#booleans" },
         { "include": "#numbers" },
         { "include": "#strings" },
-        { "include": "#operators" }
+        { "include": "#operators" },
+        { "include": "#variables" }
     ],
 
     "repository": {
+        "comments": {
+            "patterns": [
+                {
+                    "name": "comment.line.apostrophe.quixotic",
+                    "match": "'.*$"
+                }
+            ]
+        },
         "keywords": {
             "patterns": [
                 {
                     "name": "keyword.control.quixotic",
-                    "match": "\\b(print|let|if|then|else|do|while|until|loop|continue|break|end|function|return)\\b"
+                    "match": "\\b(print|let|if|then|else|for|to|step|next|in|do|while|until|loop|continue|break|end if|end for|end type|end function|end construct|true|false|function|return|type|new|construct|property)\\b"
                 },
                 {
                     "name": "keyword.operator.logical.quixotic",
@@ -60,6 +73,44 @@
                 {
                     "name": "constant.character.escape.quixotic",
                     "match": "\\\\."
+                }
+            ]
+        },
+
+        "constants": {
+            "patterns": [
+                {
+                    "name": "constant.language.quixotic",
+                    "match": "\\b(nada)\\b"
+                }
+            ]
+        },
+
+        "functions": {
+            "patterns": [
+                {
+                    "name": "entity.name.function.quixotic",
+                    "match": "(?<=\\bfunction\\s)[A-Za-z_][A-Za-z0-9_]*"
+                }
+            ]
+        },
+        "functionCalls": {
+            "patterns": [
+                {
+                    "name": "entity.name.function.call.quixotic",
+                    "match": "\\b[A-Za-z_][A-Za-z0-9_]*(?=\\()"
+                }
+            ]
+        },
+        "variables": {
+            "patterns": [
+                {
+                    "name": "variable.other.definition.quixotic",
+                    "match": "(?<=\\blet\\s)[a-zA-Z_][a-zA-Z0-9_]*"
+                },
+                {
+                    "name": "variable.other.quixotic",
+                    "match": "\\b[a-zA-Z_][a-zA-Z0-9_]*\\b"
                 }
             ]
         }

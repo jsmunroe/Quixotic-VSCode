@@ -2,24 +2,59 @@
   "name": "quixotic",
   "displayName": "Quixotic Language Support",
   "description": "Language support for the Quixotic programming language, including syntax highlighting, snippets, and editor integration.",
+  "icon": "./icon.png",
   "version": "0.0.1",
   "engines": {
     "vscode": "^1.125.0"
+  },
+  "main": "./out/extension.js",
+  "scripts": {
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./"
   },
   "categories": [
     "Programming Languages"
   ],
   "contributes": {
-    "languages": [{
-      "id": "quixotic",
-      "aliases": ["Quixotic", "quixotic"],
-      "extensions": [".qx"],
-      "configuration": "./language-configuration.json"
-    }],
-    "grammars": [{
-      "language": "quixotic",
-      "scopeName": "source.quixotic",
-      "path": "./syntaxes/quixotic.tmLanguage.json"
-    }]
+    "languages": [
+      {
+        "id": "quixotic",
+        "aliases": [
+          "Quixotic",
+          "quixotic"
+        ],
+        "extensions": [
+          ".qx"
+        ],
+        "configuration": "./language-configuration.json"
+      }
+    ],
+    "grammars": [
+      {
+        "language": "quixotic",
+        "scopeName": "source.quixotic",
+        "path": "./syntaxes/quixotic.tmLanguage.json"
+      }
+    ],
+    "snippets": [
+      {
+        "language": "quixotic",
+        "path": "./snippets/quixotic.json"
+      }
+    ],
+    "commands": [
+      {
+        "command": "quixotic.run",
+        "title": "Run Quixotic File"
+      }
+    ]
+  },
+  "dependencies": {
+    "vscode-languageclient": "^10.1.0"
+  },
+  "devDependencies": {
+    "@types/node": "^26.1.1",
+    "@types/vscode": "^1.125.0",
+    "typescript": "^7.0.2"
   }
 }

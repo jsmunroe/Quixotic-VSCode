@@ -1,0 +1,10 @@
+function factorial(x: number): number
+    let f := 1
+    for i := 1 to x
+        f := f * i
+    next
+
+    return f
+end function
+
+print factorial(5)
